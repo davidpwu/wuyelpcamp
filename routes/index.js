@@ -39,10 +39,12 @@ router.post("/login", passport.authenticate("local", {
 }), function(req, res) {});
 
 // Auth Logout Route
-router.get("/logout", function(req, res) {
-  req.logout();
-  req.flash("success", "You have logged out");
-  res.redirect("/campgrounds");
+router.get("/logout", function(req, res, next) {
+  req.logout(function(err) {
+    if (err) { return next(err); }
+    req.flash("success", "You have logged out");
+    res.redirect("/campgrounds");
+  });
 });
 
 // Catch-All
